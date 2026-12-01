@@ -29,7 +29,7 @@ class Service:
 
 
 # Fingerprints are matched against a lower-cased response body. Sourced from the
-# community "can I take over xyz" project.
+# community "can I take over xyz" project (EdOverflow/can-i-take-over-xyz).
 SERVICES: tuple[Service, ...] = (
     Service("GitHub Pages", ("github.io",), ("there isn't a github pages site here",)),
     Service("Heroku", ("herokuapp.com", "herokudns.com"), ("no such app", "no-such-app.html")),
@@ -46,7 +46,33 @@ SERVICES: tuple[Service, ...] = (
             ("whatever you were looking for doesn't currently exist",)),
     Service("Webflow", ("proxy.webflow.com", "proxy-ssl.webflow.com"),
             ("the page you are looking for doesn't exist or has been moved",)),
-    Service("Read the Docs", ("readthedocs.io",), ("unknown domain", "404 not found")),
+    # Read the Docs: a bare "404 not found" also appears on live projects, so only the
+    # provider's specific unclaimed-domain message is used.
+    Service(
+        "Read the Docs",
+        ("readthedocs.io",),
+        ("the link you have followed or the url that you entered does not exist.",),
+    ),
+    Service("Ghost", ("ghost.io",),
+            ("site unavailable.", "failed to resolve dns path for this host")),
+    Service("Help Scout Docs", ("helpscoutdocs.com",),
+            ("no settings were found for this company:",)),
+    Service("Agile CRM", ("agilecrm.com",), ("sorry, this page is no longer available.",)),
+    Service("Anima", ("animaapp.io",), ("the page you were looking for does not exist.",)),
+    Service("Gemfury", ("furyns.com",), ("404: this page could not be found.",)),
+    Service("Hatena Blog", ("hatenablog.com",), ("404 blog is not found",)),
+    Service("Help Juice", ("helpjuice.com",), ("we could not find what you're looking for.",)),
+    Service("JetBrains YouTrack", ("youtrack.cloud",),
+            ("is not a registered incloud youtrack",)),
+    Service("Ngrok", ("ngrok.io",), ("ngrok.io not found",)),
+    Service("Readme.io", ("readme.io",),
+            ("the creators of this project are still working on making everything perfect!",)),
+    Service("Strikingly", ("strikinglydns.com",), ("page not found.",)),
+    Service("SurveySparrow", ("surveysparrow.com",), ("account not found.",)),
+    Service("Uberflip", ("uberflip.com",),
+            ("the url you've accessed does not provide a hub.",)),
+    Service("UptimeRobot", ("stats.uptimerobot.com",), ("page not found",)),
+    Service("WordPress.com", ("wordpress.com",), ("do you want to register",)),
 )
 
 Resolver = Callable[[str, str], "tuple[list[str], str]"]

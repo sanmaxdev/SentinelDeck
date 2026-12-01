@@ -4,6 +4,21 @@ All notable changes to this project are documented here. The format is loosely
 based on [Keep a Changelog](https://keepachangelog.com/), and the project aims
 to follow semantic versioning once it reaches 1.0.
 
+## [Unreleased]
+
+### Added
+
+- Subdomain-takeover detection now covers 15 more services (Ghost, Help Scout Docs,
+  Agile CRM, Anima, Gemfury, Hatena Blog, Help Juice, JetBrains YouTrack, Ngrok,
+  Readme.io, Strikingly, SurveySparrow, Uberflip, UptimeRobot, WordPress.com),
+  using the fingerprints marked vulnerable in can-i-take-over-xyz.
+
+### Fixed
+
+- Read the Docs takeover detection no longer matches a bare "404 not found", which
+  live projects can also return; it now requires the provider's unclaimed-domain
+  message.
+
 ## [2.2.2] - 2026-06-29
 
 ### Added
